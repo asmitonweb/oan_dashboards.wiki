@@ -13,19 +13,19 @@ The Superset pivot has been cancelled. The new architectural directive is a true
 ```mermaid
 flowchart LR
     subgraph "oan_dashboards (Frontend Hub)"
-        UI[Next.js React UI]
-        Charts[D3/Victory Engine]
+        UI["Next.js React UI"]
+        Charts["D3/Victory Engine"]
         UI --> Charts
     end
 
     subgraph "farmer-registry-coss-v3 (Backend Stack)"
-        API[dashboard-api\n(Python / FastAPI)]
-        DB[(farmer_registry_db\nPostgreSQL)]
+        API["dashboard-api\n(Python / FastAPI)"]
+        DB[("farmer_registry_db\nPostgreSQL")]
         API -- "Query (SQLAlchemy/asyncpg)" --> DB
     end
 
     subgraph "Other Registries"
-        OtherAPI[...-dashboard-api]
+        OtherAPI["...-dashboard-api"]
     end
 
     UI -- "HTTP GET /api/v1/charts" --> API
